@@ -1,0 +1,13 @@
+service: payments-api
+tier: tier-1
+slos:
+  availability:
+    target: 99.95
+    window: 30d
+    error_budget_minutes: 21.6
+  latency_p99:
+    target_ms: 250
+    window: 30d
+alerting:
+  fast_burn_threshold: 14.4
+  slow_burn_threshold: 6.0
