@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: slo-error-budget-rules
+  namespace: monitoring
+spec:
+  groups:
+    - name: slo-burn-rate
+      rules:
+        - alert: HighErrorBudgetBurnRate
+          expr: |
+            (
+              sum(rate(http_requests_total{status=~"5.."}[5m]))
+              /
+              sum(rate(http_requests_total[5m]))
+            ) > (14.4 * 0.0005)
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "High SLO error budget burn rate detected"
+            description: "Error rate is consuming the 30-day error budget >14.4x faster than sustainable."
